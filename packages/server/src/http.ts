@@ -19,6 +19,7 @@ import { DurableInbox, parseCallEnded, parseInkboxEvent, verifyInkboxSignature }
 import type { CallEndedEvent } from "@open-instinct/inkbox";
 import { apiKeyFor } from "./boot.js";
 import { readModelSettings, saveModelSettings } from "./model-settings.js";
+import { UpdateDedupe, ownerTextOf, secretMatches, sendTelegram, telegramConfigFromEnv, type FetchLike } from "./telegram.js";
 
 /** Replies the console outbox is holding for a chat conversation. */
 export interface ChatBuffer {
@@ -75,11 +76,13 @@ export interface HttpServerOptions {
    */
   tunnelOnly?: boolean;
   now?: () => Date;
+  /** Test seam for the Telegram Bot API call. */
+  telegramFetch?: FetchLike;
 }
 
 export const BODY_LIMIT_BYTES = 1024 * 1024;
 export const CHAT_TOKEN_HEADER = "x-instinct-token";
-export const TUNNEL_ROUTES: ReadonlySet<string> = new Set(["GET /health", "POST /webhooks/inkbox"]);
+export const TUNNEL_ROUTES: ReadonlySet<string> = new Set(["GET /health", "POST /webhooks/inkbox", "POST /webhooks/telegram"]);
 /** A Maritime schedule wake may arrive a little before the minute boundary we computed. */
 export const SCHEDULE_WAKE_GRACE_MS = 90_000;
 /** Envelope event type the gateway relays when Link redirects to its callback URL. */
@@ -357,6 +360,8 @@ export function createHttpServer(app: HttpApp, opts: HttpServerOptions = {}): ht
       return;
     }
 
+    if (method === "POST" && path === "/webhooks/telegram") return telegramWebhook(req, res);
+
     if (method === "GET" && path === "/oauth/link/callback") return linkCallback(url, res);
 
     // Everything below is the owner's surface.
@@ -408,6 +413,34 @@ export function createHttpServer(app: HttpApp, opts: HttpServerOptions = {}): ht
     }
 
     sendJson(res, 404, { error: "not found" });
+  }
+
+  const telegramSeen = new UpdateDedupe();
+
+  /** Off unless fully configured (404). Secret first, then owner-only, dedupe, ack, then run the agent. */
+  async function telegramWebhook(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
+    const cfg = telegramConfigFromEnv(env);
+    if (!cfg) return sendJson(res, 404, { error: "not found" });
+    if (!secretMatches(cfg.secret, req.headers)) return sendJson(res, 401, { error: "invalid secret" });
+    const raw = await readBody(req, limit);
+    if (raw === undefined) return sendJson(res, 413, { error: "body too large" });
+    const update = parseJson(raw);
+    if (update === undefined) return sendJson(res, 400, { error: "invalid JSON" });
+    const msg = ownerTextOf(update, cfg.ownerChatId);
+    // Anything that is not the owner's own text is acknowledged and dropped, so Telegram stops retrying.
+    if (!msg || !telegramSeen.first(msg.updateId)) return sendJson(res, 200, { ok: true });
+    sendJson(res, 200, { ok: true });
+    void (async () => {
+      try {
+        const inbound = ownerChatMessage({ message: msg.text, source: "telegram", conversation_id: "telegram" }, now());
+        const result = await app.runtime.handleInbound(inbound);
+        const pending = app.chatBuffer?.take(inbound.conversationKey).map((m) => m.text).filter((t) => t.length > 0) ?? [];
+        const first = summarize(result, false).response;
+        for (const text of [first, ...pending]) if (text) await sendTelegram(cfg, text, opts.telegramFetch);
+      } catch (err) {
+        log(`telegram update failed: ${(err as Error).message}`);
+      }
+    })();
   }
 
   async function linkCallback(url: URL, res: http.ServerResponse): Promise<void> {

@@ -248,3 +248,22 @@ the unprivileged `instinct` user through `deploy/entrypoint.sh` (which fixes `/d
 ownership and drops privileges with `setpriv`), and health-checks `${PORT:-8080}`.
 `deploy/docker-compose.yml` runs it next to the gateway for a local trial, publishing the
 agent on `127.0.0.1:8080` only.
+
+## Telegram webhook (optional, off by default)
+
+`POST /webhooks/telegram` lets Telegram push the owner's messages instead of a script polling `getUpdates`.
+It answers 404 until all four env vars are set:
+
+| Variable | Meaning |
+|---|---|
+| `TELEGRAM_WEBHOOK_ENABLED` | `1` to switch it on |
+| `TELEGRAM_WEBHOOK_SECRET` | the `secret_token` you give `setWebhook` (A-Z a-z 0-9 _ -, 1 to 256 chars) |
+| `TELEGRAM_BOT_TOKEN` | used only to call `sendMessage` |
+| `TELEGRAM_OWNER_CHAT_ID` | the owner's numeric Telegram chat id |
+
+Behavior: wrong or missing `X-Telegram-Bot-Api-Secret-Token` gives 401. Only a private text message from the owner
+chat runs the agent; anything else is acknowledged with 200 and dropped. Repeated `update_id`s are ignored. The
+server answers 200 first, then runs the agent and sends the reply (split at 4096 characters). The route is also
+served by the tunnel-only listener, so a public tunnel can reach it without exposing `/chat`.
+Turning it on is manual: serve the agent over public HTTPS, stop any `getUpdates` poller, then call
+`setWebhook` with `url`, `secret_token` and `allowed_updates=["message"]`.
