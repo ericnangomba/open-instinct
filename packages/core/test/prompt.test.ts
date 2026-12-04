@@ -43,6 +43,20 @@ describe("buildSystemPrompt", () => {
     expect(p).toContain(now.toISOString());
   });
 
+  it("asks for the owner's preferred name and does not infer their location from timezone", () => {
+    const config = testConfig();
+    config.owner.city = undefined;
+    const p = buildSystemPrompt(input({ config }));
+
+    expect(p).toContain("Configured name: Maria.");
+    expect(p).toContain("not confirmation of their preferred form of address");
+    expect(p).toContain("ask what they would like to be called");
+    expect(p).toContain("save it with memory_write as a durable preference");
+    expect(p).toContain("it does not establish the owner's physical location");
+    expect(p).toContain("Never infer the owner's physical location from their timezone");
+    expect(p).not.toContain("City:");
+  });
+
   it("hides owner.about, phones and emails from everyone but the owner", () => {
     for (const tier of ["staff", "partner", "family", "friend", "contact", "stranger"] as const) {
       const p = buildSystemPrompt(input({ principal: principalOf(tier) }));
