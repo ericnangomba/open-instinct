@@ -9,7 +9,7 @@ import type { InstinctConfig } from "./types.js";
 
 const FILE = "config.json";
 
-export const DEFAULT_MODEL = "anthropic/claude-fable-5-1";
+export const DEFAULT_MODEL = "openai/gpt-5.4";
 export const DEFAULT_FALLBACK_MODEL = "anthropic/claude-opus-5-5";
 export const DEFAULT_CHEAP_MODEL = "anthropic/claude-sonnet-5-5";
 export const DEFAULT_TOOLKITS = ["gmail", "googlecalendar", "googlecontacts"];

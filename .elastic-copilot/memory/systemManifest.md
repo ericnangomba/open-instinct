@@ -1,0 +1,742 @@
+# System Manifest
+
+## Project Overview
+- Name: open-instinct
+- Description: CRCT-enabled project: open-instinct
+- Created: 2026-11-20T06:16:46.645Z
+
+## Current Status
+- Current Phase: Set-up/Maintenance
+- Last Updated: 2026-12-04T10:09:27.783Z
+
+## Project Structure
+
+- 221 ts files
+
+
+## Dependencies
+
+## Project Directory Structure
+
+- 📂 deploy/
+  - 📄 docker-compose.yml
+  - 📄 Dockerfile.agent
+  - 📄 Dockerfile.gateway
+  - 📄 entrypoint.sh
+- 📂 docs/
+  - 📂 assets/
+    - 📂 brand/
+      - 📄 architecture.png
+      - 📄 computer.png
+      - 📄 hero.png
+      - 📄 mark.png
+      - 📄 network.png
+      - 📄 payments.png
+      - 📄 stack.png
+      - 📄 trust.png
+      - 📄 wordmark.png
+    - 📂 logos/
+      - 📄 anthropic.png
+      - 📄 composio.png
+      - 📄 inkbox.png
+      - 📄 maritime.png
+      - 📄 open-instinct.png
+      - 📄 pi.png
+      - 📄 stripe.png
+    - 📂 mock/
+      - 📄 _opt_head.html
+      - 📄 a2a.html
+      - 📄 flow.html
+      - 📄 imessage.html
+      - 📄 option-a.html
+      - 📄 option-b.html
+      - 📄 option-c.html
+      - 📄 payments.html
+      - 📄 stack.html
+      - 📄 terminal.html
+    - 📂 screenshots/
+      - 📄 cli-help.png
+      - 📄 gateway-connect.png
+      - 📄 gateway-landing-phone.png
+      - 📄 gateway-landing.png
+      - 📄 imessage-mock.png
+  - 📂 research/
+- 📂 examples/
+  - 📄 dinner-a2a.mjs
+  - 📄 fake-inkbox-webhook.mjs
+  - 📄 local-chat.mjs
+- 📂 packages/
+  - 📂 ample/
+    - 📂 src/
+      - 📄 account.ts
+      - 📄 auth.ts
+      - 📄 cli.ts
+      - 📄 index.ts
+      - 📄 tools.ts
+    - 📂 test/
+      - 📄 signup.test.ts
+      - 📄 tools.test.ts
+  - 📂 apps/
+    - 📂 src/
+      - 📄 capabilities.ts
+      - 📄 composio.ts
+      - 📄 guidance.ts
+      - 📄 index.ts
+      - 📄 tools.ts
+      - 📄 wrap.ts
+    - 📂 test/
+      - 📄 capabilities.test.ts
+      - 📄 composio.test.ts
+      - 📄 guidance.test.ts
+      - 📄 tools.test.ts
+      - 📄 wrap.test.ts
+  - 📂 atomicmail/
+    - 📂 src/
+      - 📄 backend.ts
+      - 📄 capabilities.ts
+      - 📄 guidance.ts
+      - 📄 index.ts
+      - 📄 wrap.ts
+    - 📂 test/
+      - 📄 backend.test.ts
+      - 📄 capabilities.test.ts
+      - 📄 guidance.test.ts
+      - 📄 wrap.test.ts
+  - 📂 cli/
+    - 📂 src/
+      - 📂 commands/
+        ...
+      - 📄 ansi.ts
+      - 📄 args.ts
+      - 📄 bin.ts
+      - 📄 cli.ts
+      - 📄 context.ts
+      - 📄 help.ts
+      - 📄 index.ts
+      - 📄 inkbox-client.ts
+      - 📄 io.ts
+      - 📄 local.ts
+      - 📄 maritime.ts
+      - 📄 secrets.ts
+    - 📂 test/
+      - 📄 cli.test.ts
+      - 📄 dev-tunnel.test.ts
+      - 📄 helpers.ts
+      - 📄 persona.test.ts
+      - 📄 provision.test.ts
+      - 📄 units.test.ts
+    - 📄 vitest.config.ts
+  - 📂 computer/
+    - 📂 src/
+      - 📄 desktopd.ts
+      - 📄 detect.ts
+      - 📄 guidance.ts
+      - 📄 index.ts
+      - 📄 maritime.ts
+      - 📄 result.ts
+      - 📄 schema.ts
+      - 📄 types.ts
+    - 📂 test/
+      - 📄 desktopd.test.ts
+      - 📄 detect.test.ts
+      - 📄 fake-fetch.ts
+      - 📄 maritime.test.ts
+      - 📄 schema.test.ts
+  - 📂 context/
+    - 📂 src/
+      - 📄 index.ts
+      - 📄 tools.ts
+    - 📂 test/
+      - 📄 tools.test.ts
+  - 📂 core/
+    - 📂 src/
+      - 📄 a2a-state.ts
+      - 📄 approvals.ts
+      - 📄 audit.ts
+      - 📄 config.ts
+      - 📄 contacts.ts
+      - 📄 core-tools.ts
+      - 📄 envelope.ts
+      - 📄 index.ts
+      - 📄 memory.ts
+      - 📄 model.ts
+      - 📄 net-guard.ts
+      - 📄 notifier.ts
+      - 📄 owner-claim.ts
+      - 📄 pdf.ts
+      - 📄 persona.ts
+      - 📄 policy.ts
+      - 📄 principal.ts
+      - 📄 prompt.ts
+      - 📄 runtime.ts
+      - 📄 scheduler.ts
+      - 📄 state.ts
+      - 📄 tools.ts
+      - 📄 types.ts
+    - 📂 test/
+      - 📄 approvals.test.ts
+      - 📄 audit.test.ts
+      - 📄 config.test.ts
+      - 📄 contacts.test.ts
+      - 📄 core-tools.test.ts
+      - 📄 envelope.test.ts
+      - 📄 helpers.ts
+      - 📄 memory.test.ts
+      - 📄 model.test.ts
+      - 📄 notifier.test.ts
+      - 📄 owner-claim.test.ts
+      - 📄 pdf.test.ts
+      - 📄 persona.test.ts
+      - 📄 policy.test.ts
+      - 📄 principal.test.ts
+      - 📄 prompt-reach.test.ts
+      - 📄 prompt.test.ts
+      - 📄 runtime.test.ts
+      - 📄 scheduler.test.ts
+      - 📄 state.test.ts
+      - 📄 tools.test.ts
+  - 📂 gateway/
+    - 📂 src/
+      - 📄 index.ts
+      - 📄 limits.ts
+      - 📄 logger.ts
+      - 📄 main.ts
+      - 📄 pages.ts
+      - 📄 provision.ts
+      - 📄 relay.ts
+      - 📄 server.ts
+      - 📄 store.ts
+      - 📄 validate.ts
+    - 📂 test/
+      - 📄 helpers.ts
+      - 📄 inbox.test.ts
+      - 📄 limits.test.ts
+      - 📄 main.test.ts
+      - 📄 provision.test.ts
+      - 📄 relay.test.ts
+      - 📄 server.test.ts
+      - 📄 store.test.ts
+      - 📄 validate.test.ts
+  - 📂 inkbox/
+    - 📂 src/
+      - 📄 a2a.ts
+      - 📄 calls.ts
+      - 📄 channel.ts
+      - 📄 events.ts
+      - 📄 http.ts
+      - 📄 hydration.ts
+      - 📄 inbox.ts
+      - 📄 index.ts
+      - 📄 provisioner.ts
+      - 📄 signature.ts
+      - 📄 tools.ts
+    - 📂 test/
+      - 📄 a2a.test.ts
+      - 📄 calls.test.ts
+      - 📄 channel.test.ts
+      - 📄 events.test.ts
+      - 📄 fake-fetch.ts
+      - 📄 http.test.ts
+      - 📄 hydration.test.ts
+      - 📄 inbox.test.ts
+      - 📄 provisioner.test.ts
+      - 📄 signature.test.ts
+      - 📄 tools.test.ts
+  - 📂 keenable/
+    - 📂 src/
+      - 📄 index.ts
+      - 📄 tools.ts
+    - 📂 test/
+      - 📄 tools.test.ts
+  - 📂 network/
+    - 📂 src/
+      - 📄 capabilities.ts
+      - 📄 define.ts
+      - 📄 guidance.ts
+      - 📄 index.ts
+      - 📄 lookup.ts
+      - 📄 oip.ts
+      - 📄 principal.ts
+      - 📄 tools.ts
+    - 📂 test/
+      - 📄 fakes.ts
+      - 📄 oip.test.ts
+      - 📄 principal.test.ts
+      - 📄 tools.test.ts
+  - 📂 payments/
+    - 📂 src/
+      - 📄 define.ts
+      - 📄 guidance.ts
+      - 📄 index.ts
+      - 📄 link-types.ts
+      - 📄 oauth.ts
+      - 📄 tools.ts
+      - 📄 wallet.ts
+    - 📂 test/
+      - 📄 helpers.ts
+      - 📄 oauth.test.ts
+      - 📄 tools.test.ts
+      - 📄 wallet.test.ts
+  - 📂 server/
+    - 📂 src/
+      - 📄 bind.ts
+      - 📄 boot.ts
+      - 📄 console-outbox.ts
+      - 📄 file-tools.ts
+      - 📄 hooks.ts
+      - 📄 http.ts
+      - 📄 index.ts
+      - 📄 main.ts
+      - 📄 maritime-schedules.ts
+      - 📄 payments.ts
+      - 📄 setup-summary.ts
+      - 📄 skills.ts
+      - 📄 smoke.ts
+      - 📄 webhook-setup.ts
+      - 📄 whatsapp.ts
+    - 📂 test/
+      - 📄 atomicmail.test.ts
+      - 📄 bind.test.ts
+      - 📄 boot-phone.test.ts
+      - 📄 console-outbox.test.ts
+      - 📄 file-tools.test.ts
+      - 📄 hooks.test.ts
+      - 📄 http-lifecycle.test.ts
+      - 📄 http.test.ts
+      - 📄 inbox.test.ts
+      - 📄 keenable.test.ts
+      - 📄 maritime-schedules.test.ts
+      - 📄 payments.test.ts
+      - 📄 setup-summary.test.ts
+      - 📄 skills.test.ts
+      - 📄 slow-reply-ack.test.ts
+      - 📄 webhook-setup.test.ts
+      - 📄 whatsapp.test.ts
+  - 📂 whatsapp/
+    - 📂 src/
+      - 📄 channel.ts
+      - 📄 index.ts
+      - 📄 parse.ts
+    - 📂 test/
+      - 📄 parse.test.ts
+- 📂 patches/
+  - 📄 @inkbox__sdk@0.7.13.patch
+- 📂 skills/
+  - 📂 daily-brief/
+  - 📂 dining/
+  - 📂 email-triage/
+  - 📂 files/
+  - 📂 maritime/
+  - 📂 maritime-computer/
+  - 📂 nandaindex/
+  - 📂 onboarding/
+  - 📂 purchases/
+  - 📂 research/
+  - 📂 rides/
+  - 📂 scheduling/
+  - 📂 travel/
+  - 📂 trusted-network/
+  - 📂 web-apps/
+- 📄 LICENSE
+- 📄 pnpm-lock.yaml
+- 📄 pnpm-workspace.yaml
+
+
+## TS Dependencies
+
+### \packages\whatsapp\test\parse.test.ts
+Dependencies:
+- vitest
+- ../src/parse.js
+
+### \packages\whatsapp\src\parse.ts
+Dependencies:
+- @whiskeysockets/baileys
+
+### \packages\whatsapp\src\index.ts
+No dependencies found
+
+### \packages\whatsapp\src\channel.ts
+Dependencies:
+- node:crypto
+- node:fs
+- node:path
+- @open-instinct/core
+- ./parse.js
+
+### \packages\atomicmail\test\wrap.test.ts
+Dependencies:
+- vitest
+- @earendil-works/pi-mcp
+- @open-instinct/core
+- ../src/wrap.js
+
+
+
+## Project Directory Structure
+
+- 📂 deploy/
+  - 📄 docker-compose.yml
+  - 📄 Dockerfile.agent
+  - 📄 Dockerfile.gateway
+  - 📄 entrypoint.sh
+- 📂 docs/
+  - 📂 assets/
+    - 📂 brand/
+      - 📄 architecture.png
+      - 📄 computer.png
+      - 📄 hero.png
+      - 📄 mark.png
+      - 📄 network.png
+      - 📄 payments.png
+      - 📄 stack.png
+      - 📄 trust.png
+      - 📄 wordmark.png
+    - 📂 logos/
+      - 📄 anthropic.png
+      - 📄 composio.png
+      - 📄 inkbox.png
+      - 📄 maritime.png
+      - 📄 open-instinct.png
+      - 📄 pi.png
+      - 📄 stripe.png
+    - 📂 mock/
+      - 📄 _opt_head.html
+      - 📄 a2a.html
+      - 📄 flow.html
+      - 📄 imessage.html
+      - 📄 option-a.html
+      - 📄 option-b.html
+      - 📄 option-c.html
+      - 📄 payments.html
+      - 📄 stack.html
+      - 📄 terminal.html
+    - 📂 screenshots/
+      - 📄 cli-help.png
+      - 📄 gateway-connect.png
+      - 📄 gateway-landing-phone.png
+      - 📄 gateway-landing.png
+      - 📄 imessage-mock.png
+  - 📂 research/
+- 📂 examples/
+  - 📄 dinner-a2a.mjs
+  - 📄 fake-inkbox-webhook.mjs
+  - 📄 local-chat.mjs
+- 📂 packages/
+  - 📂 ample/
+    - 📂 src/
+      - 📄 account.ts
+      - 📄 auth.ts
+      - 📄 cli.ts
+      - 📄 index.ts
+      - 📄 tools.ts
+    - 📂 test/
+      - 📄 signup.test.ts
+      - 📄 tools.test.ts
+  - 📂 apps/
+    - 📂 src/
+      - 📄 capabilities.ts
+      - 📄 composio.ts
+      - 📄 guidance.ts
+      - 📄 index.ts
+      - 📄 tools.ts
+      - 📄 wrap.ts
+    - 📂 test/
+      - 📄 capabilities.test.ts
+      - 📄 composio.test.ts
+      - 📄 guidance.test.ts
+      - 📄 tools.test.ts
+      - 📄 wrap.test.ts
+  - 📂 atomicmail/
+    - 📂 src/
+      - 📄 backend.ts
+      - 📄 capabilities.ts
+      - 📄 guidance.ts
+      - 📄 index.ts
+      - 📄 wrap.ts
+    - 📂 test/
+      - 📄 backend.test.ts
+      - 📄 capabilities.test.ts
+      - 📄 guidance.test.ts
+      - 📄 wrap.test.ts
+  - 📂 cli/
+    - 📂 src/
+      - 📂 commands/
+        ...
+      - 📄 ansi.ts
+      - 📄 args.ts
+      - 📄 bin.ts
+      - 📄 cli.ts
+      - 📄 context.ts
+      - 📄 help.ts
+      - 📄 index.ts
+      - 📄 inkbox-client.ts
+      - 📄 io.ts
+      - 📄 local.ts
+      - 📄 maritime.ts
+      - 📄 secrets.ts
+    - 📂 test/
+      - 📄 cli.test.ts
+      - 📄 dev-tunnel.test.ts
+      - 📄 helpers.ts
+      - 📄 persona.test.ts
+      - 📄 provision.test.ts
+      - 📄 units.test.ts
+    - 📄 vitest.config.ts
+  - 📂 computer/
+    - 📂 src/
+      - 📄 desktopd.ts
+      - 📄 detect.ts
+      - 📄 guidance.ts
+      - 📄 index.ts
+      - 📄 maritime.ts
+      - 📄 result.ts
+      - 📄 schema.ts
+      - 📄 types.ts
+    - 📂 test/
+      - 📄 desktopd.test.ts
+      - 📄 detect.test.ts
+      - 📄 fake-fetch.ts
+      - 📄 maritime.test.ts
+      - 📄 schema.test.ts
+  - 📂 context/
+    - 📂 src/
+      - 📄 index.ts
+      - 📄 tools.ts
+    - 📂 test/
+      - 📄 tools.test.ts
+  - 📂 core/
+    - 📂 src/
+      - 📄 a2a-state.ts
+      - 📄 approvals.ts
+      - 📄 audit.ts
+      - 📄 config.ts
+      - 📄 contacts.ts
+      - 📄 core-tools.ts
+      - 📄 envelope.ts
+      - 📄 index.ts
+      - 📄 memory.ts
+      - 📄 model.ts
+      - 📄 net-guard.ts
+      - 📄 notifier.ts
+      - 📄 owner-claim.ts
+      - 📄 pdf.ts
+      - 📄 persona.ts
+      - 📄 policy.ts
+      - 📄 principal.ts
+      - 📄 prompt.ts
+      - 📄 runtime.ts
+      - 📄 scheduler.ts
+      - 📄 state.ts
+      - 📄 tools.ts
+      - 📄 types.ts
+    - 📂 test/
+      - 📄 approvals.test.ts
+      - 📄 audit.test.ts
+      - 📄 config.test.ts
+      - 📄 contacts.test.ts
+      - 📄 core-tools.test.ts
+      - 📄 envelope.test.ts
+      - 📄 helpers.ts
+      - 📄 memory.test.ts
+      - 📄 model.test.ts
+      - 📄 notifier.test.ts
+      - 📄 owner-claim.test.ts
+      - 📄 pdf.test.ts
+      - 📄 persona.test.ts
+      - 📄 policy.test.ts
+      - 📄 principal.test.ts
+      - 📄 prompt-reach.test.ts
+      - 📄 prompt.test.ts
+      - 📄 runtime.test.ts
+      - 📄 scheduler.test.ts
+      - 📄 state.test.ts
+      - 📄 tools.test.ts
+  - 📂 gateway/
+    - 📂 src/
+      - 📄 index.ts
+      - 📄 limits.ts
+      - 📄 logger.ts
+      - 📄 main.ts
+      - 📄 pages.ts
+      - 📄 provision.ts
+      - 📄 relay.ts
+      - 📄 server.ts
+      - 📄 store.ts
+      - 📄 validate.ts
+    - 📂 test/
+      - 📄 helpers.ts
+      - 📄 inbox.test.ts
+      - 📄 limits.test.ts
+      - 📄 main.test.ts
+      - 📄 provision.test.ts
+      - 📄 relay.test.ts
+      - 📄 server.test.ts
+      - 📄 store.test.ts
+      - 📄 validate.test.ts
+  - 📂 inkbox/
+    - 📂 src/
+      - 📄 a2a.ts
+      - 📄 calls.ts
+      - 📄 channel.ts
+      - 📄 events.ts
+      - 📄 http.ts
+      - 📄 hydration.ts
+      - 📄 inbox.ts
+      - 📄 index.ts
+      - 📄 provisioner.ts
+      - 📄 signature.ts
+      - 📄 tools.ts
+    - 📂 test/
+      - 📄 a2a.test.ts
+      - 📄 calls.test.ts
+      - 📄 channel.test.ts
+      - 📄 events.test.ts
+      - 📄 fake-fetch.ts
+      - 📄 http.test.ts
+      - 📄 hydration.test.ts
+      - 📄 inbox.test.ts
+      - 📄 provisioner.test.ts
+      - 📄 signature.test.ts
+      - 📄 tools.test.ts
+  - 📂 keenable/
+    - 📂 src/
+      - 📄 index.ts
+      - 📄 tools.ts
+    - 📂 test/
+      - 📄 tools.test.ts
+  - 📂 network/
+    - 📂 src/
+      - 📄 capabilities.ts
+      - 📄 define.ts
+      - 📄 guidance.ts
+      - 📄 index.ts
+      - 📄 lookup.ts
+      - 📄 oip.ts
+      - 📄 principal.ts
+      - 📄 tools.ts
+    - 📂 test/
+      - 📄 fakes.ts
+      - 📄 oip.test.ts
+      - 📄 principal.test.ts
+      - 📄 tools.test.ts
+  - 📂 payments/
+    - 📂 src/
+      - 📄 define.ts
+      - 📄 guidance.ts
+      - 📄 index.ts
+      - 📄 link-types.ts
+      - 📄 oauth.ts
+      - 📄 tools.ts
+      - 📄 wallet.ts
+    - 📂 test/
+      - 📄 helpers.ts
+      - 📄 oauth.test.ts
+      - 📄 tools.test.ts
+      - 📄 wallet.test.ts
+  - 📂 server/
+    - 📂 src/
+      - 📄 bind.ts
+      - 📄 boot.ts
+      - 📄 console-outbox.ts
+      - 📄 file-tools.ts
+      - 📄 hooks.ts
+      - 📄 http.ts
+      - 📄 index.ts
+      - 📄 main.ts
+      - 📄 maritime-schedules.ts
+      - 📄 payments.ts
+      - 📄 setup-summary.ts
+      - 📄 skills.ts
+      - 📄 smoke.ts
+      - 📄 webhook-setup.ts
+      - 📄 whatsapp.ts
+    - 📂 test/
+      - 📄 atomicmail.test.ts
+      - 📄 bind.test.ts
+      - 📄 boot-phone.test.ts
+      - 📄 console-outbox.test.ts
+      - 📄 file-tools.test.ts
+      - 📄 hooks.test.ts
+      - 📄 http-lifecycle.test.ts
+      - 📄 http.test.ts
+      - 📄 inbox.test.ts
+      - 📄 keenable.test.ts
+      - 📄 maritime-schedules.test.ts
+      - 📄 payments.test.ts
+      - 📄 setup-summary.test.ts
+      - 📄 skills.test.ts
+      - 📄 slow-reply-ack.test.ts
+      - 📄 webhook-setup.test.ts
+      - 📄 whatsapp.test.ts
+  - 📂 whatsapp/
+    - 📂 src/
+      - 📄 channel.ts
+      - 📄 index.ts
+      - 📄 parse.ts
+    - 📂 test/
+      - 📄 parse.test.ts
+- 📂 patches/
+  - 📄 @inkbox__sdk@0.7.13.patch
+- 📂 skills/
+  - 📂 daily-brief/
+  - 📂 dining/
+  - 📂 email-triage/
+  - 📂 files/
+  - 📂 maritime/
+  - 📂 maritime-computer/
+  - 📂 nandaindex/
+  - 📂 onboarding/
+  - 📂 purchases/
+  - 📂 research/
+  - 📂 rides/
+  - 📂 scheduling/
+  - 📂 travel/
+  - 📂 trusted-network/
+  - 📂 web-apps/
+- 📄 LICENSE
+- 📄 pnpm-lock.yaml
+- 📄 pnpm-workspace.yaml
+
+
+## TS Dependencies
+
+### \packages\whatsapp\test\parse.test.ts
+Dependencies:
+- vitest
+- ../src/parse.js
+
+### \packages\whatsapp\src\parse.ts
+Dependencies:
+- @whiskeysockets/baileys
+
+### \packages\whatsapp\src\index.ts
+No dependencies found
+
+### \packages\whatsapp\src\channel.ts
+Dependencies:
+- node:crypto
+- node:fs
+- node:path
+- @open-instinct/core
+- ./parse.js
+
+### \packages\server\test\whatsapp.test.ts
+Dependencies:
+- vitest
+- @open-instinct/core
+- ../src/whatsapp.js
+
+
+
+## Key Components
+- TBD
+
+## Integration Points
+- TBD
+
+## Technical Considerations
+- TBD
+
+## Implementation Notes
+- TBD

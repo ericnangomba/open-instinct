@@ -51,6 +51,7 @@ import { createSkillCatalog, formatSkillsIndex, loadSkillTool, ownerSkillsDir, r
 /** How often the skill folders are re-read; an owner-installed skill shows up within this. */
 const SKILLS_REFRESH_MS = 30_000;
 import { ChannelRouter, whatsappEnabled } from "./whatsapp.js";
+import { applyModelSettings, readModelSettings } from "./model-settings.js";
 
 export interface BootOptions {
   streamFn?: StreamFn;
@@ -96,6 +97,8 @@ export async function boot(env: NodeJS.ProcessEnv, opts: BootOptions = {}): Prom
   const state = new StateDir(resolveDataDir(env));
   state.ensure();
   const config = loadConfig(state, env);
+  const savedModelSettings = readModelSettings(state);
+  if (savedModelSettings?.model === config.model.primary) applyModelSettings(savedModelSettings, env);
   if (config.owner.claimOnFirstContact && config.owner.phones.length === 0) {
     const claim = ownerClaimStatus(config);
     log(claim.enabled
@@ -444,7 +447,14 @@ export async function boot(env: NodeJS.ProcessEnv, opts: BootOptions = {}): Prom
     ...(a2a ? { loadA2ATask: (taskId: string) => a2a.getTask(taskId) } : {}),
     skillsPrompt,
     streamFn: opts.streamFn ?? (streamSimple as StreamFn),
-    getApiKey: (provider: string) => apiKeyFor(provider, env),
+    getApiKey: (provider: string) => {
+      if (provider === env.INSTINCT_MODEL_PROVIDER) {
+        if (env.INSTINCT_MODEL_API_KEY_DISABLED === "1") return undefined;
+        const configuredKey = env.INSTINCT_MODEL_API_KEY?.trim();
+        if (configuredKey) return configuredKey;
+      }
+      return apiKeyFor(provider, env);
+    },
     // Core cannot import the network package; the server bridges OIP and the network guidance.
     describeData: describeDataPart,
     promptExtra: promptExtraFor,

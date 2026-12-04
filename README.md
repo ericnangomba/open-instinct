@@ -38,7 +38,7 @@ Node 22.19+ and pnpm 10. You bring your own keys; [KEYS.md](docs/KEYS.md) lists 
 git clone https://github.com/mariagorskikh/open-instinct && cd open-instinct
 nvm use && corepack enable        # if corepack needs permissions: npm install -g pnpm@10
 pnpm install && pnpm build
-export ANTHROPIC_API_KEY=sk-ant-...
+export OPENAI_API_KEY=sk-...
 pnpm instinct init --name "Maria" --phone +14155550100 --email maria@example.com --handle maria-instinct
 pnpm instinct dev                 # then, in another terminal:
 pnpm instinct chat "remember that I like window seats"

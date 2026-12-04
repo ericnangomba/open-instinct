@@ -10,7 +10,7 @@ bank are yours to hand over at move-in.
 ## Table of contents
 
 1. [What you need for each setup](#1-what-you-need-for-each-setup)
-2. [Anthropic (the model)](#2-anthropic-the-model)
+2. [OpenAI (the default model)](#2-openai-the-default-model)
 3. [Inkbox (iMessage, phone, email, agent-to-agent)](#3-inkbox-imessage-phone-email-agent-to-agent)
 4. [Maritime (hosting and the desktop)](#4-maritime-hosting-and-the-desktop)
 5. [Composio (Gmail, Calendar and 1000+ apps)](#5-composio-gmail-calendar-and-1000-apps)
@@ -23,28 +23,27 @@ bank are yours to hand over at move-in.
 
 | Setup | Required | Optional |
 |---|---|---|
-| Try it on your laptop, no phone | `ANTHROPIC_API_KEY` (or another model key) | `COMPOSIO_API_KEY`, `BRAVE_SEARCH_API_KEY` |
+| Try it on your laptop, no phone | `OPENAI_API_KEY` (or another model key) | `COMPOSIO_API_KEY`, `BRAVE_SEARCH_API_KEY` |
 | Give it an iMessage line | the above plus `INKBOX_ADMIN_API_KEY` | `LINK_*` for payments |
 | Run it on Maritime for one person | the above plus `MARITIME_API_KEY` | same |
 | Run it for many people (gateway) | all of the above plus `GATEWAY_SIGNUP_SECRET` | `LINK_*` |
 
-Rough monthly cost for one active person, as of October 2026: the model is the biggest
-line (a few dollars a day of heavy use on Fable 5.1, far less on Sonnet 5.5); Inkbox has a
+Model token usage is usually the biggest cost; it depends on provider and usage. Inkbox has a
 paid plan for iMessage lines; Maritime bills the microVM by the hour it is awake (a sleeping
 agent costs nothing); Composio and Stripe Link have free tiers for this scale.
 
-## 2. Anthropic (the model)
+## 2. OpenAI (the default model)
 
-Variable: `ANTHROPIC_API_KEY`
+Variable: `OPENAI_API_KEY`
 
-1. Go to [console.anthropic.com](https://console.anthropic.com), sign in, open **API keys**.
+1. Go to [platform.openai.com](https://platform.openai.com), sign in, open **API keys**.
 2. Create a key and copy it once.
-3. `export ANTHROPIC_API_KEY=sk-ant-...`
+3. `export OPENAI_API_KEY=sk-...`
 
-The default model is `anthropic/claude-fable-5-1`. Change it with `INSTINCT_MODEL`, for
-example `anthropic/claude-sonnet-5-5` for a cheaper agent, or any provider in Pi's catalog
-(`openai/gpt-...`, `google/gemini-...`, `groq/...`). Each provider reads its usual variable
-(`OPENAI_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`). For an OpenAI-compatible proxy set
+The default model is `openai/gpt-5.4`. Set `OPENAI_API_KEY` to use it. Change it with
+`INSTINCT_MODEL`, for example `anthropic/claude-sonnet-5-5` or any provider in Pi's catalog
+(`google/gemini-...`, `groq/...`). Each provider reads its usual variable
+(`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`). For an OpenAI-compatible proxy set
 `INSTINCT_MODEL=openai-compatible/<model>` plus `OPENAI_BASE_URL` and `OPENAI_API_KEY`.
 
 ## 3. Inkbox (iMessage, phone, email, agent-to-agent)

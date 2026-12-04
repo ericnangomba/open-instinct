@@ -30,7 +30,7 @@ node examples/local-chat.mjs
 ```
 
 ```
-Instinct (model anthropic/claude-fable-5-1, computer none) on http://127.0.0.1:8080
+Instinct (model openai/gpt-5.4, computer none) on http://127.0.0.1:8080
 conversation local-3f9a1c2e. Type a message. Ctrl-D or "quit" to leave.
 
 you> remember that I like window seats

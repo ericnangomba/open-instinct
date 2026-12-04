@@ -59,8 +59,8 @@ Yes. The model is `provider/model-id` from the Pi catalog.
 
 | Want | Set |
 |---|---|
-| Claude (default) | `INSTINCT_MODEL=anthropic/claude-fable-5-1`, `ANTHROPIC_API_KEY` |
-| OpenAI | `INSTINCT_MODEL=openai/gpt-5.4`, `OPENAI_API_KEY` |
+| OpenAI (default) | `INSTINCT_MODEL=openai/gpt-5.4`, `OPENAI_API_KEY` |
+| Other cloud models | `INSTINCT_MODEL=provider/model-id` and that provider's API key |
 | Ollama, vLLM, LiteLLM, any OpenAI-compatible server | `INSTINCT_MODEL=openai-compatible/<model-id>`, `OPENAI_BASE_URL=http://localhost:11434/v1`, `OPENAI_API_KEY` if the server checks it |
 | No key of your own, on Maritime | `instinct deploy --maritime-llm`; Maritime injects its metered proxy |
 

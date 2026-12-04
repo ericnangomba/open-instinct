@@ -73,7 +73,7 @@ agent's brain stem.
 | Hosting | Maritime (`maritime-sdk`): one Firecracker microVM per user, sleeps when idle, wakes on message, `/data` persists, scheduled wakes | The "agent has its own computer" part without running servers |
 | Apps | Composio Tool Router (`@composio/core`): one session per user, exposed as an MCP URL | Gmail, Google Calendar, Contacts, Slack, Notion and 1000+ toolkits with per-user OAuth |
 | Payments | Stripe Link Agent Wallet (`@stripe/link-sdk`): OAuth with PKCE, spend requests, one-time cards | The owner approves each amount and merchant in Link; the agent never holds a card on file |
-| Models | Pi model catalog. Default `anthropic/claude-fable-5-1` | Any Pi provider works, including OpenAI-compatible proxies (`openai-compatible/<id>` with `OPENAI_BASE_URL`) |
+| Models | Pi model catalog. Default `openai/gpt-5.4` | Any Pi provider works, including OpenAI-compatible proxies (`openai-compatible/<id>` with `OPENAI_BASE_URL`) |
 
 ## Repository layout
 
@@ -293,7 +293,7 @@ Server:
 | Variable | Meaning |
 |---|---|
 | `INSTINCT_DATA_DIR` | state directory (default `/data` if it exists, else `./.instinct`) |
-| `INSTINCT_MODEL` | `provider/model`, default `anthropic/claude-fable-5-1`; `openai-compatible/<id>` uses `OPENAI_BASE_URL` |
+| `INSTINCT_MODEL` | `provider/model`, default `openai/gpt-5.4`; `openai-compatible/<id>` uses `OPENAI_BASE_URL` |
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, ... | model access, looked up per Pi provider |
 | `INSTINCT_OWNER_NAME`, `INSTINCT_OWNER_PHONE`, `INSTINCT_OWNER_EMAIL`, `INSTINCT_OWNER_TIMEZONE`, `INSTINCT_AGENT_NAME` | who the owner is and what the agent is called; seeded into `config.json` on first boot |
 | `INSTINCT_CLAIM_OWNER_ON_FIRST_CONTACT`, `INSTINCT_OWNER_CLAIM_CODE`, `INSTINCT_OWNER_CLAIM_EXPIRES_AT` | `1` with no owner phone: the first person who texts the agent 1:1 on iMessage or SMS a message containing the one-time claim code becomes the owner, once (`config.owner.claimOnFirstContact`, `claimCode`, `claimExpiresAt`). No code (or one under 8 letters/digits, or past the optional ISO expiry) means nobody can claim, and boot logs a warning. The front door shows the code only to the person who signed up. Case, spaces and dashes are ignored; a wrong code leaves the sender a stranger, with 10 tries per number. A claim clears the code and the flag from `config.json`, and the code is stripped from the message before the model sees it. Group threads, unresolved scopes, duplicates, email and A2A never claim |

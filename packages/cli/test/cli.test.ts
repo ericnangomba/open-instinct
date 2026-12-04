@@ -383,7 +383,7 @@ describe("deploy", () => {
     expect(vars.COMPOSIO_MODE).toEqual({ key: "COMPOSIO_MODE", value: "router", isSecret: false });
     expect(vars.INSTINCT_OWNER_PHONE).toEqual({ key: "INSTINCT_OWNER_PHONE", value: "+14155550100", isSecret: false });
     expect(vars.INSTINCT_DATA_DIR.value).toBe("/data");
-    expect(vars.INSTINCT_MODEL.value).toBe("anthropic/claude-fable-5-1");
+    expect(vars.INSTINCT_MODEL.value).toBe("openai/gpt-5.4");
     expect(vars.LINK_CLIENT_ID).toBeUndefined();
     expect(r.out).not.toContain("ik_secret");
     expect(r.out).not.toContain("ample_agent_secret_test");

@@ -43,6 +43,7 @@ function stubApp(): Stub {
         return stub.next(msg);
       },
       stats: () => ({ conversations: 2, busy: 1 }),
+      setModel: () => {},
       runScheduled: async (entry) => {
         stub.scheduled.push(entry);
       },
@@ -58,7 +59,7 @@ function stubApp(): Stub {
         stub.ran.set(id, (stub.ran.get(id) ?? 0) + 1);
       },
     },
-    config,
+    config: structuredClone(config),
     computerKind: "desktopd",
     appsConnected: ["gmail"],
     startedAt: Date.now() - 5000,
@@ -139,9 +140,122 @@ describe("http server", () => {
     expect(json.uptimeSeconds).toBeGreaterThanOrEqual(4);
   });
 
+  it("GET / returns the browser chat interface when HTML is requested", async () => {
+    const res = await fetch(`${base}/`, { headers: { accept: "text/html" } });
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("text/html");
+    const html = await res.text();
+    expect(html).toContain("Open Instinct");
+    expect(html).toContain("chat-form");
+    expect(html).toContain("Model settings");
+  });
+
   it("GET /schedules returns the Maritime list", async () => {
     const res = await fetch(`${base}/schedules`);
     expect(await res.json()).toEqual([{ id: "s1", cron: "0 8 * * *", tz: "UTC", prompt: "brief", enabled: true }]);
+  });
+
+  it("GET and PUT /settings configure a model without returning its saved API key", async () => {
+    app.runtime.stats = () => ({ conversations: 2, busy: 0 });
+    const saved = await fetch(`${base}/settings`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        model: "openai-compatible/llama3.2",
+        baseUrl: "http://localhost:11434/v1",
+        apiKey: "local-secret",
+      }),
+    });
+    expect(saved.status).toBe(200);
+    const response = await saved.json();
+    expect(response).toEqual({
+      model: "openai-compatible/llama3.2",
+      modelId: "llama3.2",
+      providerId: "openai",
+      displayName: "openai",
+      baseUrl: "http://localhost:11434/v1",
+      apiKeyConfigured: true,
+    });
+    expect(JSON.stringify(response)).not.toContain("local-secret");
+    expect(app.state?.readJson("secrets/model.json", {})).toMatchObject({ apiKey: "local-secret" });
+    expect(app.config.model.primary).toBe("openai-compatible/llama3.2");
+  });
+
+  it("explains that a custom provider display name is not a model ID", async () => {
+    app.runtime.stats = () => ({ conversations: 2, busy: 0 });
+    const res = await fetch(`${base}/settings`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ model: "openai/FreeLLMAPI", baseUrl: "http://127.0.0.1:3001/v1" }),
+    });
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({
+      error: expect.stringContaining("enter openai-compatible/<model-id>"),
+    });
+  });
+
+  it("clearing a model key also suppresses inherited provider keys", async () => {
+    const isolatedApp = stubApp();
+    isolatedApp.runtime.stats = () => ({ conversations: 0, busy: 0 });
+    const server = createHttpServer(isolatedApp, { env: { OPENAI_API_KEY: "inherited-test-key" } });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const address = server.address() as AddressInfo;
+    try {
+      const res = await fetch(`http://127.0.0.1:${address.port}/settings`, {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          model: "openai-compatible/auto",
+          providerId: "openai",
+          displayName: "FreeLLMAPI",
+          baseUrl: "http://127.0.0.1:31415/v1",
+          clearApiKey: true,
+        }),
+      });
+      expect(await res.json()).toMatchObject({ apiKeyConfigured: false });
+      expect(isolatedApp.state?.readJson("secrets/model.json", {})).toMatchObject({ apiKeyDisabled: true });
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+
+  it("allows same-model key updates while busy but still blocks switching models", async () => {
+    const isolatedApp = stubApp();
+    const endpoint = "http://127.0.0.1:31415/v1";
+    const model = "openai-compatible/auto";
+    isolatedApp.modelSpec = model;
+    isolatedApp.config.model.primary = model;
+    isolatedApp.runtime.stats = () => ({ conversations: 1, busy: 1 });
+    isolatedApp.state?.writeJson("secrets/model.json", {
+      model,
+      providerId: "openai",
+      displayName: "FreeLLMAPI",
+      baseUrl: endpoint,
+      apiKeyDisabled: true,
+    });
+    const env: NodeJS.ProcessEnv = { OPENAI_BASE_URL: endpoint };
+    const server = createHttpServer(isolatedApp, { env });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const address = server.address() as AddressInfo;
+    try {
+      const base = `http://127.0.0.1:${address.port}/settings`;
+      const updateKey = await fetch(base, {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ model, providerId: "openai", displayName: "FreeLLMAPI", baseUrl: endpoint, apiKey: "test-key" }),
+      });
+      expect(updateKey.status).toBe(200);
+      expect(await updateKey.json()).toMatchObject({ apiKeyConfigured: true });
+
+      const changeModel = await fetch(base, {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ model: "openai-compatible/other", providerId: "openai", displayName: "FreeLLMAPI", baseUrl: endpoint }),
+      });
+      expect(changeModel.status).toBe(409);
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
   });
 
   it("POST /chat without an envelope is the owner talking", async () => {

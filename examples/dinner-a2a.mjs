@@ -75,7 +75,7 @@ class Wire {
         const message = body.params.message;
         const taskId = `task_${++this.taskSeq}`;
         const contextId = message.contextId ?? `ctx_${this.taskSeq}`;
-        this.tasks.set(taskId, { caller: handle, worker: peer, contextId });
+        this.tasks.set(taskId, { caller: handle, worker: peer, contextId, messageId: message.messageId, parts: message.parts });
         this.say(`@${handle} -> @${peer}  SendMessage  ${taskId} in ${contextId}`);
         this.later(peer, "a2a.task.created", {
           task_id: taskId,
@@ -105,6 +105,36 @@ class Wire {
           parts: body.parts,
         });
         return json({ ok: true });
+      }
+
+      // Worker/caller task lookups follow webhook delivery.
+      m = url.pathname.match(/^\/api\/v1\/identities\/([^/]+)\/a2a\/tasks\/([^/]+)$/);
+      if (m && init.method === "GET") {
+        const taskId = decodeURIComponent(m[2]);
+        const task = this.tasks.get(taskId);
+        if (!task || task.worker !== handle) return json({ error: "unknown task" }, 404);
+        return json({
+          id: taskId,
+          context_id: task.contextId,
+          state: "submitted",
+          caller: { handle: task.caller, identity_id: `idn_${task.caller}`, organization_id: "org_demo" },
+          messages: [{ role: "caller", message_id: task.messageId, parts: task.parts }],
+        });
+      }
+
+      m = url.pathname.match(/^\/api\/v1\/identities\/([^/]+)\/a2a\/sent\/tasks\/([^/]+)$/);
+      if (m && init.method === "GET") {
+        const taskId = decodeURIComponent(m[2]);
+        const task = this.tasks.get(taskId);
+        if (!task || task.caller !== handle) return json({ error: "unknown task" }, 404);
+        return json({
+          id: taskId,
+          context_id: task.contextId,
+          state: "completed",
+          caller: { handle: task.caller },
+          sender: { handle: task.worker, identity_id: `idn_${task.worker}`, organization_id: "org_demo" },
+          messages: [],
+        });
       }
 
       throw new Error(`the demo transport does not handle ${init.method ?? "GET"} ${url}`);

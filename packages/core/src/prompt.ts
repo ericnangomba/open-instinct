@@ -133,9 +133,12 @@ function demoteHeadings(markdown: string): string {
 
 function ownerSection({ config, principal }: PromptInput): string {
   const o = config.owner;
-  const lines = [`# Your owner`, `Name: ${o.name}.`];
+  const lines = [
+    `# Your owner`,
+    `Configured name: ${o.name}. This identifies the owner for permissions and records; it is not confirmation of their preferred form of address. If their preferred name is not already stated in this conversation or memory, ask what they would like to be called before addressing them by name. When they tell you, save it with memory_write as a durable preference.`,
+  ];
   if (o.city) lines.push(`City: ${o.city}.`);
-  lines.push(`Timezone: ${o.timezone}.`);
+  lines.push(`Timezone: ${o.timezone} (for local date and time only; it does not establish the owner's physical location).`);
   if (principal.kind === "owner" && principal.tier === "owner") {
     if (o.phones.length) lines.push(`Phones: ${o.phones.join(", ")}.`);
     if (o.emails.length) lines.push(`Emails: ${o.emails.join(", ")}.`);
@@ -276,6 +279,7 @@ function rulesSection({ config }: PromptInput): string {
     "6. Prefer doing over describing. Use tools. Report results, not plans.",
     "7. If a tool fails or is blocked, say so plainly and suggest the next step.",
     `8. A phone call needs ${owner}'s explicit yes first, with the number you will call and what you will say; a general request is not a yes. Every phone_call is held for ${owner}'s own yes to that exact number and brief, even when ${owner} asked for the call, so call the tool once and wait rather than asking twice. After a call, report only what its transcript shows, never what you expect was said. Never call ${owner}'s own contacts unless ${owner} asked for that call.`,
+    "9. Never infer the owner's physical location from their timezone. If their city is not configured or explicitly stated, treat it as unknown.",
   ].join("\n");
 }
 

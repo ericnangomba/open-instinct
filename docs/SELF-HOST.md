@@ -77,7 +77,7 @@ What each flag does:
 | `--phone`, `--email` | how the agent knows a message is from you, the owner |
 | `--handle` | the agent's Inkbox handle. People will text `connect @maria-instinct` |
 | `--timezone` | used in prompts and schedules |
-| `--model` | `provider/model-id`. Default `anthropic/claude-fable-5-1` |
+| `--model` | `provider/model-id`. Default `openai/gpt-5.4` |
 | `--skip-inkbox` | write config only, even when an admin key is set |
 
 With the admin key, `init` does five things on Inkbox:
@@ -328,7 +328,7 @@ Every variable below is read by the server or the CLI. `deploy/.env.example` lis
 | Variable | Read by | Meaning |
 |---|---|---|
 | `INSTINCT_DATA_DIR` | server, CLI | the data directory |
-| `INSTINCT_MODEL` | server | `provider/model`. Default `anthropic/claude-fable-5-1`. `openai-compatible/<id>` uses `OPENAI_BASE_URL` |
+| `INSTINCT_MODEL` | server | `provider/model`. Default `openai/gpt-5.4`. `openai-compatible/<id>` uses `OPENAI_BASE_URL` |
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENAI_BASE_URL` | server, CLI | model access |
 | `INSTINCT_OWNER_NAME`, `INSTINCT_OWNER_PHONE`, `INSTINCT_OWNER_EMAIL`, `INSTINCT_OWNER_TIMEZONE`, `INSTINCT_AGENT_NAME` | server | seed `config.json` on first boot. `init` flags do the same job |
 | `INKBOX_API_KEY`, `INKBOX_AGENT_HANDLE`, `INKBOX_IDENTITY_ID`, `INKBOX_SIGNING_KEY` | server, CLI | the identity-scoped Inkbox credentials. `init` saves them in `secrets/inkbox.json`; `dev` loads them |

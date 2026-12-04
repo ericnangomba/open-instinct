@@ -67,7 +67,7 @@ instinct init --name <you> [--phone +1...] [--email you@x.com] [--handle <handle
 | `--name` | your name (required) |
 | `--phone`, `--email` | how the agent recognises you as the owner; repeat `init` to add more |
 | `--handle` | the agent's Inkbox handle, for example `maria-instinct`; required to provision. `owner` is reserved |
-| `--model` | `provider/model-id`, default `anthropic/claude-fable-5-1` |
+| `--model` | `provider/model-id`, default `openai/gpt-5.4` |
 | `--timezone`, `--city` | owner profile fields used in prompts and schedules |
 | `--agent-name` | display name of the agent (default from core, for example "Maria's Instinct") |
 | `--phone-number` | also buy an SMS line for the identity (off by default; iMessage works without it) |
@@ -278,7 +278,7 @@ $ instinct init --name "Maria" --phone +14155550100 --email maria@example.com \
 Wrote /Users/maria/.instinct/config.json
   owner  Maria  +14155550100  maria@example.com
   agent  Maria's Instinct  @maria-instinct
-  model  anthropic/claude-fable-5-1
+  model  openai/gpt-5.4
 
 Provisioning Inkbox identity @maria-instinct ...
 Identity ready: @maria-instinct  maria-instinct@inkboxmail.com  iMessage on

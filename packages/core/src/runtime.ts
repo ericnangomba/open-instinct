@@ -304,6 +304,12 @@ export class AgentRuntime {
     return { conversations: this.conversations.size, busy };
   }
 
+  setModel(model: Model<any>): void {
+    this.deps.model = model;
+    this.deps.config.model.primary = `${model.provider}/${model.id}`;
+    for (const conversation of this.conversations.values()) conversation.agent.state.model = model;
+  }
+
   /**
    * Get or create the conversation for a runtime key. The same person at a changed tier
    * keeps their transcript and gets the tools rebound. A different principal on the same
